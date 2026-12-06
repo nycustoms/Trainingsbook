@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#10223a">
-<title>Trainingsbook</title>
+<title>Trainingstagebuch</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Trainingsbook">
+<meta name="apple-mobile-web-app-title" content="Trainingstagebuch">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 /* VOICE: klar, ermutigend, wie ein guter Sportlehrer – kurz, keine Show
@@ -97,7 +97,7 @@ a{color:var(--acc2);font-weight:600}
 </style>
 </head>
 <body>
-<header style="padding-top:calc(22px + env(safe-area-inset-top))"><h1>Trainingsbook</h1><p id="sub">Hinweis: Deine Daten bleiben auf dem Gerät.</p></header>
+<header style="padding-top:calc(22px + env(safe-area-inset-top))"><h1>Trainingstagebuch</h1><p id="sub">Hinweis: Deine Daten bleiben auf dem Gerät.</p></header>
 <main id="app"></main>
 <nav>
  <button data-tab="workouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6M8 6v12M16 6v12M20 9v6M8 12h8"/></svg>Workouts</button>
@@ -312,8 +312,6 @@ function rTheorie(){
   <p>2. <b>Den ganzen Körper</b> bewerten: Atmung, Muskeln und Erschöpfung zusammen – nicht nur das, was am meisten brennt.</p>
   <p>3. <b>Ehrlich sein.</b> Es gibt kein Richtig oder Falsch. Ein hoher Wert ist keine Schwäche, ein niedriger kein Angeben.</p>
   <p>4. <b>Gegencheck mit dem Sprechtest:</b> Kannst du noch ganze Sätze sagen? Dann liegst du meist bei 13 oder darunter.</p></div>
-  <div class="card"><h3>Welche Belastung wofür?</h3><p class="small">Richtwerte – deine Lehrkraft kann für eure Stunden andere Ziele festlegen.</p>
-  ${[[10,"9–11","Aufwärmen, Abwärmen, Erholung","Locker bewegen, Kreislauf in Schwung bringen."],[13,"12–14","Gesundheit & Grundlagenausdauer","Länger durchhalten, z. B. 20–30 min ruhiger Dauerlauf. Hier trainierst du Herz und Kreislauf."],[15,"15–16","Intensives Training","Kraftausdauer, Intervalle, Zirkeltraining. Danach brauchst du Pausen."],[18,"17–20","Höchstbelastung","Fitnesstests, Sprints, Wettkampf – nur kurz und mit guter Erholung danach."]].map(([c,r,h,d])=>`<div class="zone"><b class="num" style="background:${bcol(c)}">${r}</b><div><b>${h}</b><div class="small">${d}</div></div></div>`).join("")}</div>
   <div class="card"><h3>Die Stellschrauben der Belastung</h3><p>Wie stark ein Training wirkt, regelst du über die <b>Belastungsnormative</b>. Die Borg-Skala hilft dir vor allem bei der ersten:</p>
   ${[["Intensität","Wie stark? (Tempo, Gewicht, Borg-Wert)"],["Dauer","Wie lange am Stück?"],["Umfang","Wie viel insgesamt? (Wiederholungen, Strecke, Sätze)"],["Dichte","Wie viel Pause zwischen den Belastungen?"],["Häufigkeit","Wie oft pro Woche?"]].map(([a,b])=>`<div class="zone" style="grid-template-columns:110px minmax(0,1fr)"><b>${a}</b><span>${b}</span></div>`).join("")}
   <p>Ist dein Borg-Wert <b>höher als geplant</b>, nimm Tempo, Wiederholungen oder Gewicht zurück oder mach längere Pausen. Ist er <b>niedriger</b>, darfst du steigern. So passt sich das Training an dich an, nicht umgekehrt.</p></div>

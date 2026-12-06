@@ -1,6 +1,6 @@
 {
-  "name": "Trainingsbook",
-  "short_name": "Trainingsbook",
+  "name": "Trainingstagebuch",
+  "short_name": "Trainingstagebuch",
   "description": "Fitnesstests eintragen und eigenen Fortschritt verfolgen – Daten bleiben auf dem Gerät.",
   "lang": "de",
   "start_url": "./",
