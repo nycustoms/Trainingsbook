@@ -214,7 +214,7 @@ function rRun(){
  <h2>${esc(run.workoutName)}</h2><div class="card" style="margin-top:12px"><label for="dt">Datum</label><input type="date" id="dt" value="${run.date}" max="${today()}"></div>`+
  run.entries.map((e,i)=>{const t=byNr[e.test],h=history(t.nr),last=h[h.length-1],b=best(t.nr);
   return `<div class="card"><div class="cat">${CATS[t.cat]}</div><h3>${esc(t.name)}</h3>
-  <div class="small">${last?`Letztes Mal: <b>${fval(t,last.value)} ${t.kind==="t"?"":esc(t.unit)}</b> · Bestwert: ${fval(t,b)}`:"Dein erster Versuch – viel Erfolg!"} · ${t.dir>0?"mehr ist besser":"weniger ist besser"} · ${tlink(t)}</div>
+  <div class="small">${last?`Letztes Mal: <b>${fval(t,last.value)} ${t.kind==="t"?"":esc(t.unit)}</b> · Bestwert: ${fval(t,b)}`:"Dein erster Versuch – viel Erfolg!"} · ${tlink(t)}</div>
   <label style="margin-top:10px" for="v${i}">Ergebnis</label>${t.kind==="t"?
    `<div class="time"><input id="v${i}" data-m="${i}" inputmode="numeric" placeholder="0" value="${esc(e.m)}"><span class="unit">min</span><input data-s="${i}" inputmode="numeric" placeholder="00" value="${esc(e.s)}" aria-label="Sekunden"><span class="unit">s</span></div>`:
    `<div class="valrow"><input id="v${i}" data-v="${i}" inputmode="decimal" placeholder="0" value="${esc(e.raw)}"><span class="unit">${esc(t.unit)}</span></div>`}
@@ -266,7 +266,7 @@ function rTest(){
  const t=byNr[view.nr],h=history(t.nr);
  if(!h.length)return go({tab:"verlauf"});
  const f=h[0],l=h[h.length-1],b=best(t.nr),diff=l.value-f.value;
- app.innerHTML=`<button class="ghost" id="back">‹ Verlauf</button><div class="card" style="margin-top:8px"><div class="cat">${CATS[t.cat]} · ${t.dir>0?"mehr ist besser":"weniger ist besser"}</div><h2>${esc(t.name)}</h2>
+ app.innerHTML=`<button class="ghost" id="back">‹ Verlauf</button><div class="card" style="margin-top:8px"><div class="cat">${CATS[t.cat]}</div><h2>${esc(t.name)}</h2>
  <div class="stat"><div><div class="small">Erster</div><div class="num">${fval(t,f.value)}</div></div><div><div class="small">Bestwert</div><div class="num">${fval(t,b)}</div></div><div><div class="small">Letzter</div><div class="num">${fval(t,l.value)}</div></div></div>
  ${h.length>1?`<p style="margin:0" class="${diff*t.dir>0?"up":diff*t.dir<0?"down":""}">Seit dem ersten Mal: ${diff>0?"+":diff<0?"−":"±"}${fval(t,Math.abs(diff))} ${t.kind==="t"?"min:s":esc(t.unit)}</p>`:`<p class="mute" style="margin:0">Mach den Test noch einmal, dann siehst du hier deine Entwicklung.</p>`}
  <div class="fig"><svg id="ch" role="img" aria-label="Verlauf der Ergebnisse"></svg></div>
