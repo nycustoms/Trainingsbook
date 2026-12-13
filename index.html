@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#10223a">
+<meta name="theme-color" content="#f4f6f9">
 <title>Trainingstagebuch</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Trainingstagebuch">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 /* VOICE: klar, ermutigend, wie ein guter Sportlehrer – kurz, keine Show
    IDEA: die Wertungskarte vom Testtag – Hallenlinien, Stoppuhr-Ziffern
    PICTURE: die App selbst; Verlauf als Linie mit Borg-Punkten
-   COLOUR/TYPE: Tinte #10223a, Hallenboden-Weiß, Signalrot #e4572e; Systemschrift (keine externen Server)
+   COLOUR/TYPE: Tinte #10223a, Hallenboden-Weiß, Signalrot #e4572e; Helvetica
    LAYOUT: eine Spalte, max 640px, feste Leiste unten mit 3 Bereichen */
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f6f9,#0b1524);--card:light-dark(#fff,#13233a);--ink:light-dark(#10223a,#e8eef7);
@@ -23,26 +23,25 @@
 --top:light-dark(#10223a,#060e1a);--ok:light-dark(#127a4a,#5fd39a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-h1,h2,h3,.num{font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;font-weight:700;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Helvetica,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,.num{font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;font-weight:700;line-height:1.05;margin:0}
 h1{font-size:34px}h2{font-size:24px}h3{font-size:19px;font-weight:600}
-header{background:var(--top);color:#fff;padding:22px 16px 18px;position:relative;overflow:hidden}
-header::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border:3px solid var(--acc);border-radius:50%;opacity:.8}
-header::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--acc) 0 30%,#fff3 30%)}
-header p{margin:6px 0 0;color:#c4d0e0;font-size:15px;max-width:30em}
+header{color:var(--ink);padding:22px max(16px,calc(50% - 304px)) 18px;position:relative}
+header::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--acc)}
+header p{margin:6px 0 0;color:var(--mute);font-size:15px;max-width:30em}
 main{max-width:640px;margin:0 auto;padding:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .sp{flex:1}
 .mute{color:var(--mute);font-size:14px}
 .small{font-size:13px;color:var(--mute)}
-button,.btn{font:600 16px -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button,.btn{font:600 16px Helvetica,"Helvetica Neue",Arial,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 .pri{background:var(--acc);border-color:var(--acc);color:#fff}
 .ghost{background:transparent;border-color:transparent;color:var(--acc2);padding:0 8px}
 .danger{color:var(--acc)}
 .wide{width:100%}
-input,select,textarea{font:16px -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px;width:100%}
+input,select,textarea{font:16px Helvetica,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px;width:100%}
 label{font-weight:600;font-size:14px;display:block;margin-bottom:4px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav button{border:0;border-radius:0;background:none;min-height:62px;font-size:14px;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
@@ -51,14 +50,14 @@ nav button[aria-current=page]{color:var(--acc)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:8px 0}
 .chip{flex:none;min-height:36px;border-radius:99px;font-size:14px;padding:0 12px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.cat{font:600 13px -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:.02em;color:var(--acc2);text-transform:none}
+.cat{font:600 13px Helvetica,"Helvetica Neue",Arial,sans-serif;letter-spacing:.02em;color:var(--acc2);text-transform:none}
 .test{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .test:last-child{border-bottom:0}
 .test input[type=checkbox]{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--acc)}
 .test label{margin:0;font-weight:500;font-size:16px;flex:1;cursor:pointer}
-.nr{font:700 15px -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color:var(--mute);width:24px;text-align:right;flex:none}
+.nr{font:700 15px Helvetica,"Helvetica Neue",Arial,sans-serif;color:var(--mute);width:24px;text-align:right;flex:none}
 .borg{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:6px}
-.borg button{min-height:44px;padding:0;font:700 18px -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;border:2px solid transparent;color:#10223a}
+.borg button{min-height:44px;padding:0;font:700 18px Helvetica,"Helvetica Neue",Arial,sans-serif;border:2px solid transparent;color:#10223a}
 .borg button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--card) inset;transform:scale(1.06)}
 .blabel{min-height:22px;font-weight:600;margin-top:6px}
 .big{font-size:44px}
@@ -214,13 +213,13 @@ function rRun(){
  <h2>${esc(run.workoutName)}</h2><div class="card" style="margin-top:12px"><label for="dt">Datum</label><input type="date" id="dt" value="${run.date}" max="${today()}"></div>`+
  run.entries.map((e,i)=>{const t=byNr[e.test],h=history(t.nr),last=h[h.length-1],b=best(t.nr);
   return `<div class="card"><div class="cat">${CATS[t.cat]}</div><h3>${esc(t.name)}</h3>
-  <div class="small">${last?`Letztes Mal: <b>${fval(t,last.value)} ${t.kind==="t"?"":esc(t.unit)}</b> · Bestwert: ${fval(t,b)}`:"Dein erster Versuch – viel Erfolg!"} · ${tlink(t)}</div>
+  <div class="small">${last?`Letztes Mal: <b>${fval(t,last.value)} ${t.kind==="t"?"":esc(t.unit)}</b> · Bestwert: ${fval(t,b)}`:"Dein erster Versuch. Viel Erfolg!"} · ${tlink(t)}</div>
   <label style="margin-top:10px" for="v${i}">Ergebnis</label>${t.kind==="t"?
    `<div class="time"><input id="v${i}" data-m="${i}" inputmode="numeric" placeholder="0" value="${esc(e.m)}"><span class="unit">min</span><input data-s="${i}" inputmode="numeric" placeholder="00" value="${esc(e.s)}" aria-label="Sekunden"><span class="unit">s</span></div>`:
    `<div class="valrow"><input id="v${i}" data-v="${i}" inputmode="decimal" placeholder="0" value="${esc(e.raw)}"><span class="unit">${esc(t.unit)}</span></div>`}
   <label style="margin-top:12px">Wie anstrengend war es? (Borg-Skala)</label>
-  <div class="borg" role="group">${Array.from({length:15},(_,k)=>k+6).map(v=>`<button style="background:${bcol(v)}" data-b="${i}" data-val="${v}" aria-pressed="${e.borg===v}" aria-label="${v} – ${BORG[v]}">${v}</button>`).join("")}</div>
-  <div class="blabel" id="bl${i}">${e.borg?`${e.borg} – ${BORG[e.borg]}`:`<span class="small">Tippe eine Zahl: 6 = gar nicht anstrengend, 20 = Maximum</span>`}</div>
+  <div class="borg" role="group">${Array.from({length:15},(_,k)=>k+6).map(v=>`<button style="background:${bcol(v)}" data-b="${i}" data-val="${v}" aria-pressed="${e.borg===v}" aria-label="${v}: ${BORG[v]}">${v}</button>`).join("")}</div>
+  <div class="blabel" id="bl${i}">${e.borg?`${e.borg}: ${BORG[e.borg]}`:`<span class="small">Tippe eine Zahl: 6 = gar nicht anstrengend, 20 = Maximum</span>`}</div>
   <details><summary>Notiz (optional)</summary><input data-n="${i}" maxlength="120" placeholder="z. B. Knie gezwickt, neue Technik" value="${esc(e.note)}"></details></div>`}).join("")+
  `<button class="pri wide" id="save">Ergebnisse speichern</button>`;
  document.getElementById("back").onclick=()=>ask("Durchgang abbrechen? Nichts wird gespeichert.","Abbrechen",()=>{run=null;go({tab:"workouts"})});
@@ -231,7 +230,7 @@ function rRun(){
  app.querySelectorAll("[data-s]").forEach(x=>x.oninput=()=>{const e=run.entries[x.dataset.s];e.s=x.value;tv(e)});
  app.querySelectorAll("[data-n]").forEach(x=>x.oninput=()=>run.entries[x.dataset.n].note=x.value);
  app.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const i=+b.dataset.b,v=+b.dataset.val;run.entries[i].borg=v;
-  b.parentNode.querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed",o===b));document.getElementById("bl"+i).textContent=`${v} – ${BORG[v]}`});
+  b.parentNode.querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed",o===b));document.getElementById("bl"+i).textContent=`${v}: ${BORG[v]}`});
  document.getElementById("save").onclick=()=>{
   const filled=run.entries.filter(e=>e.value!=null);
   if(!filled.length)return toast("Trag mindestens ein Ergebnis ein.");
@@ -293,12 +292,12 @@ function rTheorie(){
  const seg=`<div class="seg" role="group"><button data-sub="tests" aria-pressed="${sub==="tests"}">Fitnesstests</button><button data-sub="borg" aria-pressed="${sub==="borg"}">Belastungs&shy;steuerung</button></div>`;
  const L=(p,txt,pg)=>`<a class="link" href="${pdf(p)}" target="_blank" rel="noopener"><span class="sp">${txt}</span><span class="pg">${pg||`S. ${p}`}</span></a>`;
  if(sub==="tests"){
-  app.innerHTML=seg+`<a class="pdfhero" href="${PDF}" target="_blank" rel="noopener"><svg viewBox="0 0 48 58"><path d="M4 2h28l12 12v42H4z" fill="#fff"/><path d="M32 2v12h12" fill="#d7dde6"/><rect x="4" y="34" width="40" height="14" fill="#e4572e"/><text x="24" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="sans-serif">PDF</text></svg>
+  app.innerHTML=seg+`<a class="pdfhero" href="${PDF}" target="_blank" rel="noopener"><svg viewBox="0 0 48 58"><path d="M4 2h28l12 12v42H4z" fill="#fff"/><path d="M32 2v12h12" fill="#d7dde6"/><rect x="4" y="34" width="40" height="14" fill="#e4572e"/><text x="24" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Helvetica,Arial,sans-serif">PDF</text></svg>
   <span><b style="font-size:18px">Testheft „Gesundheit und Fitness“ Teil 2</b><br><span style="color:#c4d0e0;font-size:14px">Alle 60 Tests mit Durchführung, Material und Punktetabellen · Thüringer Schulportal ↗</span></span></a>
   <div class="card"><h3>Kapitel im Heft</h3>
   ${L(3,"Einleitung: Warum Fitnesstests?")}${L(5,"Motorische Fähigkeiten im Überblick")}${L(9,"Übersicht aller Tests mit Testzeit und Muskulatur","S. 9–10")}
   ${L(71,"100er-Punktetabellen (weiblich / männlich)","ab S. 71")}${L(119,"Beispiele für Fitness-Mehrkämpfe","ab S. 119")}${L(128,"Glossar: Fachbegriffe erklärt","S. 128")}</div>
-  <div class="card"><h3>Jeder Test im Heft</h3><p class="small">Tippe auf einen Test, um seine Beschreibung im Heft zu öffnen. Manche Handys öffnen das PDF auf Seite 1 – dann zur angegebenen Seite blättern.</p>
+  <div class="card"><h3>Jeder Test im Heft</h3><p class="small">Tippe auf einen Test, um seine Beschreibung im Heft zu öffnen. Manche Handys öffnen das PDF auf Seite 1. Blättere dann zur angegebenen Seite.</p>
   ${Object.entries(CATS).map(([k,v])=>`<details><summary>${v} <span class="small" style="margin-left:6px">(${T.filter(t=>t.cat===k).length})</span></summary>${T.filter(t=>t.cat===k).map(t=>L(t.nr+10,`${t.nr}. ${esc(t.name)}`)).join("")}</details>`).join("")}</div>`;
  }else{
   app.innerHTML=seg+`<div class="card"><h2>Belastung steuern mit der Borg-Skala</h2>
@@ -309,7 +308,7 @@ function rTheorie(){
   <p class="small">Die Zahlen dazwischen (8, 10, 12 …) nimmst du, wenn dein Gefühl zwischen zwei Stufen liegt.</p></div>
   <div class="card"><h3>So schätzt du richtig ein</h3>
   <p>1. <b>Direkt nach dem Test</b> eintragen, solange du das Gefühl noch frisch hast.</p>
-  <p>2. <b>Den ganzen Körper</b> bewerten: Atmung, Muskeln und Erschöpfung zusammen – nicht nur das, was am meisten brennt.</p>
+  <p>2. <b>Den ganzen Körper</b> bewerten: Atmung, Muskeln und Erschöpfung zusammen, nicht nur das, was am meisten brennt.</p>
   <p>3. <b>Ehrlich sein.</b> Es gibt kein Richtig oder Falsch. Ein hoher Wert ist keine Schwäche, ein niedriger kein Angeben.</p>
   <p>4. <b>Gegencheck mit dem Sprechtest:</b> Kannst du noch ganze Sätze sagen? Dann liegst du meist bei 13 oder darunter.</p></div>
   <div class="card"><h3>Die Stellschrauben der Belastung</h3><p>Wie stark ein Training wirkt, regelst du über die <b>Belastungsnormative</b>. Die Borg-Skala hilft dir vor allem bei der ersten:</p>
@@ -317,7 +316,7 @@ function rTheorie(){
   <p>Ist dein Borg-Wert <b>höher als geplant</b>, nimm Tempo, Wiederholungen oder Gewicht zurück oder mach längere Pausen. Ist er <b>niedriger</b>, darfst du steigern. So passt sich das Training an dich an, nicht umgekehrt.</p></div>
   <div class="card"><h3>Ergebnis und Borg zusammen lesen</h3><p>In deinem Verlauf siehst du beides. Erst zusammen sagen sie dir, ob du fitter wirst:</p>
   <div class="quad"><div><b class="up">Mehr geschafft, Borg gleich</b>Du bist leistungsfähiger geworden.</div><div><b class="up">Gleich viel, Borg niedriger</b>Auch Fortschritt: Es fällt dir leichter. Das nennt man <i>Anpassung</i>.</div>
-  <div><b>Mehr geschafft, Borg höher</b>Du hast dich mehr ausbelastet. Gut beim Test – im Training nicht jedes Mal nötig.</div><div><b class="down">Weniger geschafft, Borg hoch</b>Vielleicht müde, krank oder zu wenig Pause. Gönn dir Erholung.</div></div>
+  <div><b>Mehr geschafft, Borg höher</b>Du hast dich mehr ausbelastet. Gut beim Test, im Training nicht jedes Mal nötig.</div><div><b class="down">Weniger geschafft, Borg hoch</b>Vielleicht müde, krank oder zu wenig Pause. Gönn dir Erholung.</div></div>
   <p class="small">Mehr zu Begriffen wie Adaptation (Anpassung) oder Belastung findest du im <a href="${pdf(128)}" target="_blank" rel="noopener">Glossar des Testhefts ↗</a>.</p></div>`;
  }
  app.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{view.sub=b.dataset.sub;render();window.scrollTo(0,0)});
@@ -332,7 +331,7 @@ function rDaten(){
  <p class="small">Testnamen nach: ThILLM, Materialien Heft 109 „Gesundheit und Fitness Teil 2“. Die Testbeschreibungen findest du unter <a href="#" id="toT">Theorie</a>.</p>`;
  document.getElementById("toT").onclick=e=>{e.preventDefault();go({tab:"theorie"})};
  document.getElementById("cp").onclick=async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(D))));
-  try{await navigator.clipboard.writeText(code);toast("Code kopiert")}catch(e){const ta=document.getElementById("imp");ta.closest("details").open=true;ta.value=code;ta.select();toast("Code markiert – jetzt kopieren")}};
+  try{await navigator.clipboard.writeText(code);toast("Code kopiert")}catch(e){const ta=document.getElementById("imp");ta.closest("details").open=true;ta.value=code;ta.select();toast("Code markiert, jetzt kopieren")}};
  document.getElementById("im").onclick=()=>{try{const v=document.getElementById("imp").value.trim();const d=JSON.parse(decodeURIComponent(escape(atob(v))));
   if(!Array.isArray(d.workouts)||!Array.isArray(d.sessions))throw 0;
   ask("Deine aktuellen Daten auf diesem Gerät werden durch die Sicherung ersetzt.","Wiederherstellen",()=>{D=d;save();toast("Daten wiederhergestellt");go({tab:"workouts"})})}catch(e){toast("Der Code ist ungültig.")}};
