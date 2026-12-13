@@ -2,15 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f4f6f9">
 <title>Trainingstagebuch</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Trainingstagebuch">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 /* VOICE: klar, ermutigend, wie ein guter Sportlehrer – kurz, keine Show
    IDEA: die Wertungskarte vom Testtag – Hallenlinien, Stoppuhr-Ziffern
@@ -96,7 +90,7 @@ a{color:var(--acc2);font-weight:600}
 </style>
 </head>
 <body>
-<header style="padding-top:calc(22px + env(safe-area-inset-top))"><h1>Trainingstagebuch</h1><p id="sub">Hinweis: Deine Daten bleiben auf dem Gerät.</p></header>
+<header><h1>Trainingstagebuch</h1><p id="sub">Hinweis: Deine Daten bleiben auf dem Gerät.</p></header>
 <main id="app"></main>
 <nav>
  <button data-tab="workouts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6M8 6v12M16 6v12M20 9v6M8 12h8"/></svg>Workouts</button>
@@ -342,6 +336,5 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{if(view.name==
 render();
 }
 </script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>
